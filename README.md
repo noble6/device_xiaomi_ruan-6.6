@@ -1,4 +1,4 @@
-# Device tree for Redmi Pad Pro 5G / POCO Pad 5G (ruan)
+# Device tree for Redmi Pad Pro 5G / POCO Pad 5G (ruan), Linux 6.6
 
 | Device       | Redmi Pad Pro 5G / POCO Pad 5G                  |
 |-------------:|:------------------------------------------------|
@@ -8,17 +8,34 @@
 | GPU          | Adreno 710                                      |
 | Display      | 12.1" 2560x1600 LCD, 120 Hz                     |
 | Battery      | 10000 mAh, 33 W                                 |
-| Kernel       | Linux 5.10 GKI (android12-5.10)                 |
+| Kernel       | Linux 6.6.57, monolithic ([kernel_xiaomi_ruan-6.6](https://github.com/noble6/kernel_xiaomi_ruan-6.6)) |
 | Shipped with | Android 14, HyperOS                             |
 
-Also boots on the Redmi Pad Pro / POCO Pad (dizi).
+This is the Linux 6.6 version of
+[device_xiaomi_ruan](https://github.com/noble6/device_xiaomi_ruan). Everything
+except the kernel is the same as there.
 
 ## Branches
 
 - `axion`: AxionOS (LineageOS 23.2 based)
-- `lunaris`: Lunaris AOSP 16.2
-- `lineage-24.0`: LineageOS 24.0 (Android 17)
-- `crdroid`: crDroid 17.0 (Android 17)
+
+## Repositories
+
+`manifest/ruan.xml` pulls these:
+
+| Path | Repository |
+|---|---|
+| `device/xiaomi/ruan` | device_xiaomi_ruan-6.6 (this tree) |
+| `device/xiaomi/ruan-kernel` | device_xiaomi_ruan-kernel-6.6 (stock vendor_dlkm modules, prebuilt 6.6 Image and dtb) |
+| `vendor/xiaomi/ruan` | vendor_xiaomi_ruan-6.6 |
+| `kernel/xiaomi/ruan-6.6` | kernel_xiaomi_ruan-6.6 |
+| `kernel/xiaomi/sm7435-modules` | kernel_xiaomi_garnet-modules (techpack UAPI headers for the QTI HALs) |
+| `hardware/xiaomi` | LineageOS android_hardware_xiaomi |
+| `hardware/dolby` | nekoshirro android_hardware_dolby |
+
+The four `-6.6` repositories are private for now, so `repo sync` needs a
+GitHub login that can read them, for example `gh auth login` followed by
+`gh auth setup-git`.
 
 ## Building
 
@@ -39,40 +56,35 @@ axion ruan user gms core
 ax -br -j$(nproc)
 ```
 
-Lunaris (use the `lunaris` branch's manifest):
+## The 6.6 kernel
 
-```
-. build/envsetup.sh
-lunch lineage_ruan-bp4a-user
-m bacon
-```
+- Built from source (`kernel/xiaomi/ruan-6.6`, `ruan-mono_defconfig`) with
+  the default kernel clang, r563880c. The dtb is built from the same tree
+  (`ruan/ruan.dtb`); the stock board overlays come from `prebuilts/dtbo.img`.
+- Every driver is built in, so the vendor ramdisk has no modules. The stock
+  5.10 modules stay in vendor_dlkm because vendor init still loads them;
+  `module.ignore_loads=1` on the kernel command line makes those loads
+  succeed without loading anything. Wi-Fi starts when the load of
+  `qca_cld3_qca6750.ko` is skipped.
+- Set `RUAN_PREBUILT_KERNEL=true` to use the prebuilt Image and dtb from
+  `device/xiaomi/ruan-kernel` instead of building the kernel.
 
-LineageOS (use the `lineage-24.0` branch's manifest):
+Tested with crDroid 17 so far (kernel flashed over a 5.10 build):
 
-```
-. build/envsetup.sh
-breakfast ruan user
-m bacon
-```
-
-crDroid (use the `crdroid` branch's manifest):
-
-```
-. build/envsetup.sh
-brunch ruan user
-```
+- Works: display with sleep and wake, GPU, touch and pen, speakers, Wi-Fi,
+  modem (SIM slots and network seen), battery and charging, USB (adb, MTP)
+- Not working yet: sensors and the compute DSP (the legacy FastRPC driver is
+  not ported yet), camera
+- Not tested yet: hotspot, Bluetooth, calls and mobile data with a SIM
 
 ## Notes
 
-- The kernel is built from source (`kernel/xiaomi/sm7435`, Xiaomi's
-  ruan-u-oss updated to the latest 5.10 LTS). Its ABI matches the stock
-  OS3.0 vendor modules, which are shipped prebuilt. Set
-  `RUAN_PREBUILT_KERNEL=true` to use the prebuilt Image instead.
 - Vendor blobs come from HyperOS OS3.0.303.0.WFSMIXM (Global).
 - Redmi Smart Pen and POCO Smart Pen work with pressure. See `pen/`.
-- Kernel logs: /sys/fs/pstore stays empty (the bootloader clears that
-  memory). `tools/ruan_lastlog.py` pulls the last panic from `rawdump` and
-  the logs of previous boots from `oops` over adb (needs root).
+- Kernel logs after a crash: the 6.6 kernel saves its log in the minidump
+  in `rawdump`. Read the partition as root
+  (`dd if=/dev/block/by-name/rawdump`) and decode it with
+  `ruan/minidump_kmsg.py` from the kernel tree.
 
 ## Credits
 
@@ -80,5 +92,3 @@ Special Thanks to @Madaboutpaws for everything
 - [g8row](https://github.com/g8row) for the dizi device tree research
   this tree started from
 - The garnet (SM7435) community for the shared platform sources
-
-
