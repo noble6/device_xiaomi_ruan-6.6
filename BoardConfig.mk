@@ -79,10 +79,14 @@ DEVICE_MANIFEST_FILE += \
 DEVICE_FRAMEWORK_MANIFEST_FILE += $(DEVICE_PATH)/configs/hidl/framework_manifest.xml
 
 # Kernel
-# The GKI Image is built from source (kernel/xiaomi/sm7435, Xiaomi ruan-u-oss)
-# with the GKI compiler, so its symbol CRCs match the stock
-# vendor modules and dtb below, which stay prebuilt.
-# Build with RUAN_PREBUILT_KERNEL=true to use the stock prebuilt Image instead.
+# Linux 6.6 (kernel/xiaomi/ruan-6.6, kernel_xiaomi_ruan-6.6) built from source
+# with the default kernel clang. It is monolithic: every driver is built in,
+# so the vendor ramdisk carries no modules. The stock 5.10 vendor_dlkm
+# modules stay: vendor init still loads them, module.ignore_loads=1 makes
+# those loads succeed without loading anything, and Wi-Fi starts when the
+# load of qca_cld3_qca6750.ko is skipped.
+# Build with RUAN_PREBUILT_KERNEL=true to use the prebuilt Image and dtb
+# from device/xiaomi/ruan-kernel instead.
 KERNEL_PATH := $(DEVICE_PATH)-kernel
 
 BOARD_KERNEL_BASE := 0x00000000
@@ -90,21 +94,18 @@ BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_RAMDISK_USE_LZ4 := true
 
-TARGET_KERNEL_SOURCE := kernel/xiaomi/sm7435
-TARGET_KERNEL_CONFIG := \
-    gki_defconfig \
-    vendor/ruan_rom.config
-TARGET_KERNEL_CLANG_PATH := $(abspath prebuilts/clang/kernel/linux-x86/clang-r416183b)
-# 5.10 only passes --target to clang when CROSS_COMPILE is set, and Lineage
-# leaves it empty for clang-only builds; with LLVM=1 it is used for nothing else.
-TARGET_KERNEL_ADDITIONAL_FLAGS := CROSS_COMPILE=aarch64-linux-gnu-
+TARGET_KERNEL_SOURCE := kernel/xiaomi/ruan-6.6
+TARGET_KERNEL_CONFIG := ruan-mono_defconfig
 ifeq ($(RUAN_PREBUILT_KERNEL),true)
 TARGET_FORCE_PREBUILT_KERNEL := true
 TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/Image
+BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/dtb
+else
+TARGET_KERNEL_DTB := ruan/ruan.dtb
+TARGET_DTB_LIST_WILDCARD := ruan/ruan
 endif
 
 # ruan ships its own dtbo.img (the dizi ROM's ruan entry lacked camera nodes)
-BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/dtb
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilts/dtbo.img
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 
@@ -119,18 +120,15 @@ BOARD_KERNEL_CMDLINE := \
     bootinfo.fingerprint=$(LINEAGE_VERSION) \
     mtdoops.fingerprint=$(LINEAGE_VERSION) \
     swinfo.fingerprint=$(LINEAGE_VERSION) \
-    androidboot.init_fatal_reboot_target=recovery
+    androidboot.init_fatal_reboot_target=recovery \
+    module.ignore_loads=1
 
 BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
     androidboot.memcg=1 \
     androidboot.usbcontroller=a600000.dwc3
 
-# Kernel modules
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/modules/vendor_ramdisk/*.ko)
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/vendor_ramdisk/modules.load))
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/vendor_ramdisk/modules.load.recovery))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(KERNEL_PATH)/modules/vendor_ramdisk/modules.blocklist
+# Kernel modules: none in the vendor ramdisk (the kernel is monolithic)
 BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/modules/vendor_dlkm/*.ko)
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/vendor_dlkm/modules.load))
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(KERNEL_PATH)/modules/vendor_dlkm/modules.blocklist
