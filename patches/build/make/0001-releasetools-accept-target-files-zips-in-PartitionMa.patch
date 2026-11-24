@@ -10,7 +10,6 @@ ZipFile) crashed with a TypeError, and ota_from_target_files (a zip
 path) found no partitions and hit a KeyError. Look the partition
 subdirs up in the zip's name list instead.
 
-Claude-Session: https://claude.ai/code/session_01YZrxbgb9k1nNzQwMqEHGyo
 ---
  tools/releasetools/common.py | 15 +++++++++++++--
  1 file changed, 13 insertions(+), 2 deletions(-)

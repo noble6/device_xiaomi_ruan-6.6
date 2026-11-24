@@ -9,7 +9,6 @@ after that (Redmi Pad Pro 5G on a PPS charger), and plays the charging
 sound for each, plus the disconnect sound in between. Give wired
 charging feedback only for plug and unplug events more than 2 s apart.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
  .../server/power/PowerManagerService.java     | 19 +++++++++++++++++--
  1 file changed, 17 insertions(+), 2 deletions(-)

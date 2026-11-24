@@ -18,7 +18,6 @@ actually obtained instead of assuming MEDIUM.
 Measured on dizi (QS pulldown, Graphite RE): cold-start jank
 11.9% -> 5.8%, warm at GL parity (~5.3%).
 
-Claude-Session: https://claude.ai/code/session_01YZrxbgb9k1nNzQwMqEHGyo
 ---
  libs/renderengine/skia/VulkanInterface.cpp | 25 +++++++++++++++++++++-
  1 file changed, 24 insertions(+), 1 deletion(-)
