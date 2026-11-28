@@ -133,9 +133,8 @@ BOARD_BOOTCONFIG := \
     androidboot.memcg=1 \
     androidboot.usbcontroller=a600000.dwc3
 
-# Debug builds: permissive SELinux and a larger kernel log, for bring-up
+# Debug builds: a larger kernel log, for bring-up
 ifneq ($(TARGET_BUILD_VARIANT),user)
-BOARD_BOOTCONFIG += androidboot.selinux=permissive
 BOARD_KERNEL_CMDLINE += log_buf_len=4M
 endif
 
