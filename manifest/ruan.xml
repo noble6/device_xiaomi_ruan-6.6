@@ -18,7 +18,7 @@
   <!-- Vendor blobs (from ruan HyperOS OS3.0.303.0.WFSMIXM) -->
   <project path="vendor/xiaomi/ruan" name="vendor_xiaomi_ruan-6.6" remote="ruan-dev" revision="axion" />
 
-  <!-- Kernel source (Linux 6.6.57, monolithic) -->
+  <!-- Kernel source (Linux 6.6.57) -->
   <project path="kernel/xiaomi/ruan-6.6" name="kernel_xiaomi_ruan-6.6" remote="ruan-dev" revision="axion" clone-depth="1" />
 
 

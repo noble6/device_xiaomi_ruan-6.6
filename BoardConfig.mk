@@ -80,8 +80,8 @@ DEVICE_FRAMEWORK_MANIFEST_FILE += $(DEVICE_PATH)/configs/hidl/framework_manifest
 
 # Kernel
 # Linux 6.6 (kernel/xiaomi/ruan-6.6, kernel_xiaomi_ruan-6.6) built from source
-# with the default kernel clang. It is monolithic: every driver is built in,
-# so the vendor ramdisk carries no modules. The stock 5.10 vendor_dlkm
+# with the default kernel clang. It doesn't use the stock 5.10 modules, so
+# the vendor ramdisk carries none. The stock 5.10 vendor_dlkm
 # modules stay: vendor init still loads them, module.ignore_loads=1 makes
 # those loads succeed without loading anything, and Wi-Fi starts when the
 # load of qca_cld3_qca6750.ko is skipped.
@@ -95,7 +95,7 @@ BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_RAMDISK_USE_LZ4 := true
 
 TARGET_KERNEL_SOURCE := kernel/xiaomi/ruan-6.6
-TARGET_KERNEL_CONFIG := ruan-mono_defconfig
+TARGET_KERNEL_CONFIG := ruan_defconfig
 # The vendor partition is the stock 5.10 one, so keep the UM 5.10
 # userspace (hardware/qcom-caf/sm8450). With the real 6.6 version,
 # qcom-caf moves parrot to sm8450-6.6 and builds audio and display
@@ -138,7 +138,7 @@ ifneq ($(TARGET_BUILD_VARIANT),user)
 BOARD_KERNEL_CMDLINE += log_buf_len=4M
 endif
 
-# Kernel modules: none in the vendor ramdisk (the kernel is monolithic)
+# Kernel modules: none in the vendor ramdisk (the kernel doesn't use them)
 BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/modules/vendor_dlkm/*.ko)
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/vendor_dlkm/modules.load))
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(KERNEL_PATH)/modules/vendor_dlkm/modules.blocklist

@@ -8,7 +8,7 @@
 | GPU          | Adreno 710                                      |
 | Display      | 12.1" 2560x1600 LCD, 120 Hz                     |
 | Battery      | 10000 mAh, 33 W                                 |
-| Kernel       | Linux 6.6.57, monolithic ([kernel_xiaomi_ruan-6.6](https://github.com/noble6/kernel_xiaomi_ruan-6.6)) |
+| Kernel       | Linux 6.6.57 ([kernel_xiaomi_ruan-6.6](https://github.com/noble6/kernel_xiaomi_ruan-6.6)) |
 | Shipped with | Android 14, HyperOS                             |
 
 This is the Linux 6.6 version of
@@ -32,10 +32,6 @@ except the kernel is the same as there.
 | `hardware/xiaomi` | LineageOS android_hardware_xiaomi |
 | `hardware/dolby` | nekoshirro android_hardware_dolby |
 
-The four `-6.6` repositories are private for now, so `repo sync` needs a
-GitHub login that can read them, for example `gh auth login` followed by
-`gh auth setup-git`.
-
 ## Building
 
 Put `manifest/ruan.xml` in `.repo/local_manifests/` and sync. Then apply
@@ -57,24 +53,25 @@ ax -br -j$(nproc)
 
 ## The 6.6 kernel
 
-- Built from source (`kernel/xiaomi/ruan-6.6`, `ruan-mono_defconfig`) with
+- Built from source (`kernel/xiaomi/ruan-6.6`, `ruan_defconfig`) with
   the default kernel clang, r563880c. The dtb is built from the same tree
   (`ruan/ruan.dtb`); the stock board overlays come from `prebuilts/dtbo.img`.
-- Every driver is built in, so the vendor ramdisk has no modules. The stock
-  5.10 modules stay in vendor_dlkm because vendor init still loads them;
+- The kernel doesn't use the stock 5.10 modules, so the vendor ramdisk has
+  none. They stay in vendor_dlkm because vendor init still loads them;
   `module.ignore_loads=1` on the kernel command line makes those loads
   succeed without loading anything. Wi-Fi starts when the load of
   `qca_cld3_qca6750.ko` is skipped.
 - Set `RUAN_PREBUILT_KERNEL=true` to use the prebuilt Image and dtb from
   `device/xiaomi/ruan-kernel` instead of building the kernel.
 
-Tested with crDroid 17 so far (kernel flashed over a 5.10 build):
+Tested on AxionOS 2.9 and crDroid 17:
 
-- Works: display with sleep and wake, GPU, touch and pen, speakers, Wi-Fi,
-  modem (SIM slots and network seen), battery and charging, USB (adb, MTP)
-- Not working yet: sensors and the compute DSP (the legacy FastRPC driver is
-  not ported yet), camera
-- Not tested yet: hotspot, Bluetooth, calls and mobile data with a SIM
+- Works: display (120 Hz and 60 Hz) with sleep and wake, night light and
+  color modes, GPU, video, touch and pen, speakers, Wi-Fi, Bluetooth,
+  sensors, cameras, mobile data on 5G, calls, SMS, IMS, battery and
+  charging, thermals, USB (adb, MTP), SELinux enforcing
+- Not working yet: DisplayPort over USB-C
+- Known issue: a short grey screen at the Mi logo during boot
 
 ## Notes
 
