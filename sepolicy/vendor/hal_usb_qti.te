@@ -1,0 +1,2 @@
+# The USB HAL lists /sys/class/udc to find the gadget controller
+r_dir_file(vendor_hal_usb_qti, sysfs_udc)
