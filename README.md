@@ -29,7 +29,6 @@ except the kernel is the same as there.
 | `device/xiaomi/ruan-kernel` | device_xiaomi_ruan-kernel-6.6 (stock vendor_dlkm modules, prebuilt 6.6 Image and dtb) |
 | `vendor/xiaomi/ruan` | vendor_xiaomi_ruan-6.6 |
 | `kernel/xiaomi/ruan-6.6` | kernel_xiaomi_ruan-6.6 |
-| `kernel/xiaomi/sm7435-modules` | kernel_xiaomi_garnet-modules (techpack UAPI headers for the QTI HALs) |
 | `hardware/xiaomi` | LineageOS android_hardware_xiaomi |
 | `hardware/dolby` | nekoshirro android_hardware_dolby |
 
@@ -52,7 +51,7 @@ AxionOS:
 
 ```
 . build/envsetup.sh
-axion ruan user gms core
+axion ruan userdebug gms
 ax -br -j$(nproc)
 ```
 

@@ -96,6 +96,11 @@ BOARD_RAMDISK_USE_LZ4 := true
 
 TARGET_KERNEL_SOURCE := kernel/xiaomi/ruan-6.6
 TARGET_KERNEL_CONFIG := ruan-mono_defconfig
+# The vendor partition is the stock 5.10 one, so keep the UM 5.10
+# userspace (hardware/qcom-caf/sm8450). With the real 6.6 version,
+# qcom-caf moves parrot to sm8450-6.6 and builds audio and display
+# libraries the stock vendor already ships.
+TARGET_KERNEL_VERSION := 5.10
 ifeq ($(RUAN_PREBUILT_KERNEL),true)
 TARGET_FORCE_PREBUILT_KERNEL := true
 TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/Image

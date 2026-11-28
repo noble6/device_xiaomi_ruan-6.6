@@ -21,8 +21,6 @@
   <!-- Kernel source (Linux 6.6.57, monolithic) -->
   <project path="kernel/xiaomi/ruan-6.6" name="kernel_xiaomi_ruan-6.6" remote="ruan-dev" revision="axion" clone-depth="1" />
 
-  <!-- Techpack UAPI headers for QTI HALs -->
-  <project path="kernel/xiaomi/sm7435-modules" name="kernel_xiaomi_garnet-modules" remote="ruan-dev" revision="bka" clone-depth="1" />
 
   <!-- Hardware -->
   <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi" remote="github-non-los" revision="lineage-23.2" />
