@@ -424,6 +424,6 @@ $(call inherit-product, vendor/xiaomi/ruan/ruan-vendor.mk)
 # Debug builds: save the boot logs to /metadata/bootlog (debug/bootlog.sh)
 ifneq ($(TARGET_BUILD_VARIANT),user)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/debug/bootlog.sh:$(TARGET_COPY_OUT_VENDOR)/bin/ruan_bootlog.sh \
-    $(LOCAL_PATH)/debug/bootlog.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/ruan_bootlog.rc
+    device/xiaomi/ruan/debug/bootlog.sh:$(TARGET_COPY_OUT_VENDOR)/bin/ruan_bootlog.sh \
+    device/xiaomi/ruan/debug/bootlog.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/ruan_bootlog.rc
 endif
