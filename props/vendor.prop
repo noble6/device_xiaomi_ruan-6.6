@@ -225,6 +225,11 @@ ro.vendor.radio.build_profile=w-stable
 # RCS
 persist.vendor.rcs.singlereg.feature=1
 
+# Subsystem restart: a crashed modem, ADSP, CDSP or WPSS restarts on its
+# own instead of panicking the whole device. ssr_setup sets the recovery
+# node of each remoteproc from this.
+persist.vendor.ssr.restart_level=ALL_ENABLE
+
 # USB
 sys.usb.mtp.batchcancel=1
 vendor.usb.diag.func.name=ffs
