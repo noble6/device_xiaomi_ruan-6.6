@@ -1,0 +1,11 @@
+# Debug builds: boot log saver, see bootlog.sh
+service ruan_bootlog /system/bin/sh /vendor/bin/ruan_bootlog.sh
+    class core
+    user root
+    group root log
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on post-fs
+    start ruan_bootlog
