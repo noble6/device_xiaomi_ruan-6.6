@@ -427,3 +427,7 @@ PRODUCT_COPY_FILES += \
     device/xiaomi/ruan/debug/bootlog.sh:$(TARGET_COPY_OUT_VENDOR)/bin/ruan_bootlog.sh \
     device/xiaomi/ruan/debug/bootlog.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/ruan_bootlog.rc
 endif
+
+# The 6.6 kernel is newer than the kernel FCM entries of the shipping level
+# (5.10, 5.15, 6.1), so skip the kernel part of the VINTF check
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
