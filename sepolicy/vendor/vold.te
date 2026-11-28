@@ -1,3 +1,0 @@
-# Idle maintenance trims /mnt/vendor/qmcs.
-allow vold vendor_qmcs_file:dir { open read ioctl };
-allowxperm vold vendor_qmcs_file:dir ioctl FITRIM;

@@ -26,3 +26,5 @@ dontaudit rild default_prop:file { getattr map open read };
 dontaudit vendor_modprobe self:capability sys_admin;
 # sscrpcd probes unlabeled props; sensors work without them.
 dontaudit vendor_sensors default_prop:file { getattr map open read };
+# Idle maintenance tries to trim /mnt/vendor/qmcs; qcom forbids vold access there.
+dontaudit vold vendor_qmcs_file:dir { open read ioctl };
