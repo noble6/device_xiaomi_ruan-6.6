@@ -141,3 +141,54 @@ on property:persist.vendor.radio.atfwd.start=false
 
 on property:vendor.radio.atfwd.start=false
     stop vendor.atfwd
+
+# Redmi Pad Pro Wi-Fi (dizi) boots this build too but has no modem: keep the
+# modem, RIL, IMS and mobile data services off there. Wi-Fi, audio and the
+# other subsystems still need pd_mapper, rmt_storage and tftp_server.
+on early-init && property:ro.boot.hwname=dizi
+    setprop ro.radio.noril yes
+
+on property:ro.boot.hwname=dizi && property:init.svc.vendor.qcrild=running
+    stop vendor.qcrild
+
+on property:ro.boot.hwname=dizi && property:init.svc.vendor.qcrild2=running
+    stop vendor.qcrild2
+
+on property:ro.boot.hwname=dizi && property:init.svc.vendor.imsdaemon=running
+    stop vendor.imsdaemon
+
+on property:ro.boot.hwname=dizi && property:init.svc.vendor.ims_rtp_daemon=running
+    stop vendor.ims_rtp_daemon
+
+on property:ro.boot.hwname=dizi && property:init.svc.vendor.dataqti=running
+    stop vendor.dataqti
+
+on property:ro.boot.hwname=dizi && property:init.svc.vendor.dataadpl=running
+    stop vendor.dataadpl
+
+on property:ro.boot.hwname=dizi && property:init.svc.vendor.netmgrd=running
+    stop vendor.netmgrd
+
+on property:ro.boot.hwname=dizi && property:init.svc.vendor.ipacm=running
+    stop vendor.ipacm
+
+on property:ro.boot.hwname=dizi && property:init.svc.vendor.port-bridge=running
+    stop vendor.port-bridge
+
+on property:ro.boot.hwname=dizi && property:init.svc.vendor.cnd=running
+    stop vendor.cnd
+
+on property:ro.boot.hwname=dizi && property:init.svc.vendor.dpmd=running
+    stop vendor.dpmd
+
+on property:ro.boot.hwname=dizi && property:init.svc.dpmQmiMgr=running
+    stop dpmQmiMgr
+
+on property:ro.boot.hwname=dizi && property:init.svc.vendor.qmipriod=running
+    stop vendor.qmipriod
+
+on property:ro.boot.hwname=dizi && property:init.svc.vendor.modemManager=running
+    stop vendor.modemManager
+
+on property:ro.boot.hwname=dizi && property:init.svc.ssgqmigd=running
+    stop ssgqmigd
