@@ -247,6 +247,18 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.ipsec_tunnels.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.ipsec_tunnels.xml
 
+# Carrier Services (com.google.android.ims): Google Messages needs it for
+# the carrier's IMS service, without it some carriers deliver no SMS.
+# Only added when the GMS vendor tree ships the module.
+ifeq ($(WITH_GMS),true)
+ifneq ($(wildcard vendor/gms/*/CarrierServices vendor/gms/*/*/CarrierServices vendor/gms/*/*/*/CarrierServices vendor/gms/*/*/*/*/CarrierServices),)
+PRODUCT_PACKAGES += \
+    CarrierServices
+else
+$(warning ruan: no CarrierServices module found in vendor/gms, not adding it)
+endif
+endif
+
 # Overlay
 PRODUCT_PACKAGES += \
     CarrierConfigOverlayRuan \
