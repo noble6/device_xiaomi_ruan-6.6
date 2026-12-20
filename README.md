@@ -8,7 +8,7 @@
 | GPU          | Adreno 710                                      |
 | Display      | 12.1" 2560x1600 LCD, 120 Hz                     |
 | Battery      | 10000 mAh, 33 W                                 |
-| Kernel       | Linux 6.6.57 ([kernel_xiaomi_ruan-6.6](https://github.com/noble6/kernel_xiaomi_ruan-6.6)) |
+| Kernel       | Linux 6.6.144 ([kernel_xiaomi_ruan-6.6](https://github.com/noble6/kernel_xiaomi_ruan-6.6)) |
 | Shipped with | Android 14, HyperOS                             |
 
 This is the Linux 6.6 version of
@@ -62,16 +62,41 @@ ax -br -j$(nproc)
   succeed without loading anything. Wi-Fi starts when the load of
   `qca_cld3_qca6750.ko` is skipped.
 - Set `RUAN_PREBUILT_KERNEL=true` to use the prebuilt Image and dtb from
-  `device/xiaomi/ruan-kernel` instead of building the kernel.
+  `device/xiaomi/ruan-kernel` instead of building the kernel. That prebuilt
+  is older (6.6.57), so building from source is recommended.
+- The kernel is kept up to date with the Android common kernel
+  (android15-6.6).
 
 Tested on AxionOS 2.9 and crDroid 17:
 
-- Works: display (120 Hz and 60 Hz) with sleep and wake, night light and
-  color modes, GPU, video, touch and pen, speakers, Wi-Fi, Bluetooth,
-  sensors, cameras, mobile data on 5G, calls, SMS, IMS, battery and
-  charging, thermals, USB (adb, MTP), SELinux enforcing
-- Not working yet: DisplayPort over USB-C
-- Known issue: a short grey screen at the Mi logo during boot
+- Works: display at 120, 90, 60, 50, 48 and 30 Hz with clean switching,
+  sleep and wake, night light and color modes, GPU, video, touch (ready
+  right after wake) and pen, speakers, Wi-Fi, Bluetooth, sensors and the
+  hall sensor, cameras, mobile data on 5G, calls, SMS, IMS, battery and
+  charging, thermals, USB (adb, MTP), microSD, full 8 GB of RAM, SELinux
+  enforcing
+- Not working yet: DisplayPort over USB-C (Xiaomi's board overlay turns off
+  the USB-C SBU switch, so it may not be wired for it)
+- Not tested yet: USB keyboards and mice (OTG)
+
+Standby: if the tablet drains on Wi-Fi with the screen off, check the
+router. Some routers send IPv6 multicast (MLD) queries every few seconds
+instead of every 125 seconds, and each one wakes the device.
+
+## dizi (Wi-Fi only Pad Pro)
+
+This build also boots on dizi, the Wi-Fi only model. It has no modem, so
+on dizi the build turns telephony off: an overlay gated on
+`ro.boot.hwname=dizi` and a feature list in the ODM folder for dizi's
+hardware SKU (`DIZI_HARDWARE_SKUS` in `device.mk`, currently `n83glce`).
+If your dizi has a different SKU (`getprop ro.boot.product.hardware.sku`),
+it needs adding there.
+
+## Google apps
+
+With `WITH_GMS=true`, Carrier Services is added if the GMS vendor tree has
+it (needed for SMS on some carriers). The build prints a warning if it
+isn't found.
 
 ## Notes
 
