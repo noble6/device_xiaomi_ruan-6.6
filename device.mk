@@ -274,6 +274,17 @@ PRODUCT_PACKAGES += \
     TelephonyOverlayRuan \
     WifiOverlayDizi
 
+# dizi (Wi-Fi only): no telephony. The overlay checks ro.boot.hwname; the
+# feature list goes in the ODM SKU folder that matches dizi's hardware SKU.
+DIZI_HARDWARE_SKUS := n83glce
+
+PRODUCT_PACKAGES += \
+    FrameworkOverlayWifiOnly
+
+PRODUCT_COPY_FILES += \
+    $(foreach sku,$(DIZI_HARDWARE_SKUS), \
+        $(LOCAL_PATH)/configs/permissions/android.hardware.telephony.wifi-only.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_$(sku)/android.hardware.telephony.wifi-only.xml)
+
 PRODUCT_PACKAGES += \
     NcmTetheringOverlay
 
