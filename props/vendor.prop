@@ -244,6 +244,6 @@ persist.vendor.vcb.enable=false
 # WLAN
 wifi.aware.interface=wifi-aware0
 
-# Blur: Strand (vendor/strand, frameworks/native patch). kawase_darkmoon is
-# crDroid's own lighter Kawase, kept selectable through this property.
-debug.renderengine.blur_algorithm=strand
+# Blur: crDroid's Darkmoon Kawase blur, fewer passes than the default and
+# lighter on the GPU.
+debug.renderengine.blur_algorithm=kawase_darkmoon
