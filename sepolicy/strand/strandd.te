@@ -5,3 +5,9 @@ r_dir_file(strandd, vendor_sysfs_battery_supply)
 allow strandd vendor_sysfs_kgsl:dir search;
 allow strandd vendor_sysfs_kgsl:file r_file_perms;
 allow strandd vendor_sysfs_kgsl:lnk_file read;
+
+# Touch game mode, edge filter and panel orientation (xiaomi-touch ioctls)
+allow strandd touchfeature_device:chr_file rw_file_perms;
+
+# Frame rate for the performance overlay and game sessions
+allow strandd vendor_sysfs_graphics:file r_file_perms;
