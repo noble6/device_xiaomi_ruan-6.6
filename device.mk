@@ -451,6 +451,12 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/tablet_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_core_hardware.xml \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-dizipen.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-dizipen.xml
 
+# Debug builds trust the maintainer's adb key from first boot, so a broken
+# setup wizard can't lock adb out (user builds don't get it)
+ifneq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_ADB_KEYS := $(LOCAL_PATH)/adb_keys
+endif
+
 # Resona sound engine and app (vendor/resona, see manifest/ruan.xml), with
 # the speaker calibration, limits and volume boost from the stock tuning:
 #   vendor/resona/audio/tools/dax2resona.py .../vendor/etc/dolby/dax-default.xml
