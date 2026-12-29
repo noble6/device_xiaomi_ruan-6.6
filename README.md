@@ -82,6 +82,9 @@ brunch ruan user
 ```
 
 Add `WITH_GMS=true` to build Google apps in on LineageOS and crDroid.
+For crDroid, add MindTheGapps (`cinnamonbun`) as `vendor/gapps`, run
+`git lfs pull` there, apply `patches/vendor/gapps`, and
+`export WITH_GMS=true` before building.
 
 ## The 6.6 kernel
 
