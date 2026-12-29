@@ -30,7 +30,8 @@ except the kernel is the same as there.
 | `vendor/xiaomi/ruan` | vendor_xiaomi_ruan-6.6 |
 | `kernel/xiaomi/ruan-6.6` | kernel_xiaomi_ruan-6.6 |
 | `hardware/xiaomi` | LineageOS android_hardware_xiaomi |
-| `hardware/dolby` | nekoshirro android_hardware_dolby |
+| `vendor/strand` | strand (performance engine and app) |
+| `vendor/resona` | resona-android (sound effect and app, replaces Dolby) |
 
 ## Building
 
@@ -42,6 +43,15 @@ for d in build/make frameworks/base frameworks/native vendor/lineage; do
   (cd $d && git am -3 $ANDROID_BUILD_TOP/device/xiaomi/ruan/patches/$d/*.patch)
 done
 ```
+
+Strand needs its APEX signing keys in `vendor/strand/apex/keys/` (run
+`vendor/strand/tools/make-keys.sh` once, or restore your backup); the build
+stops without them. Leave `vendor/strand` out of the manifest to build
+without Strand.
+
+There is no Dolby: Resona is the sound effect, with the speaker calibration,
+the speaker limits and the volume boost read from the stock tuning
+(`configs/resona/speaker.json`).
 
 AxionOS:
 

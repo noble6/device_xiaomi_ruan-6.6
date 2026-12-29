@@ -144,10 +144,18 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     hardware/qcom-caf/sm8450/display/config/snapdragon_color_libs_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/snapdragon_color_libs_config.xml
 
-# Dolby
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/dolby/vendor.dolbyvision.media.c2@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolbyvision.media.c2@1.0-service.rc
-$(call inherit-product, hardware/dolby/dolby.mk)
+# Codec2 vendor libraries (hardware/dolby used to bring these in;
+# the QTI audio codecs need them). Sound effects come from Resona.
+PRODUCT_PACKAGES += \
+    android.hardware.media.c2@1.0.vendor \
+    android.hardware.media.c2@1.1.vendor \
+    android.hardware.media.c2@1.2.vendor \
+    libcodec2_hidl@1.2.vendor \
+    libcodec2_soft_common.vendor \
+    libsfplugin_ccodec_utils.vendor
+
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.audio.c2.preferred=true
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -440,6 +448,20 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/tablet_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_core_hardware.xml \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-dizipen.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-dizipen.xml
+
+# Resona sound engine and app (vendor/resona, see manifest/ruan.xml), with
+# the speaker calibration, limits and volume boost from the stock tuning:
+#   vendor/resona/audio/tools/dax2resona.py .../vendor/etc/dolby/dax-default.xml
+RESONA_SPEAKER_TUNING := $(LOCAL_PATH)/configs/resona/speaker.json
+$(call inherit-product-if-exists, vendor/resona/resona.mk)
+
+# Strand engine (vendor/strand, see manifest/ruan.xml)
+STRAND_DEVICE_CONFIG := $(LOCAL_PATH)/configs/strand/device.conf
+$(call inherit-product-if-exists, vendor/strand/strand.mk)
+
+# Maintainer, shown in Strand > Updates
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.strand.maintainer=4-8-2-1-1-7
 
 # Vendor blobs
 $(call inherit-product, vendor/xiaomi/ruan/ruan-vendor.mk)

@@ -7,7 +7,6 @@
   <!-- Remotes -->
   <remote name="ruan-dev" fetch="https://github.com/noble6/" />
   <remote name="github-non-los" fetch="https://github.com/" />
-  <remote name="nekoshirro" fetch="https://github.com/nekoshirro/" />
 
   <!-- Device tree -->
   <project path="device/xiaomi/ruan" name="device_xiaomi_ruan-6.6" remote="ruan-dev" revision="axion" />
@@ -24,5 +23,8 @@
 
   <!-- Hardware -->
   <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi" remote="github-non-los" revision="lineage-23.2" />
-  <project path="hardware/dolby" name="android_hardware_dolby" remote="nekoshirro" revision="lunaris" />
+
+  <!-- Strand engine (performance daemon, app) and Resona (sound effect, app) -->
+  <project path="vendor/strand" name="strand" remote="ruan-dev" revision="main" />
+  <project path="vendor/resona" name="resona-android" remote="ruan-dev" revision="main" />
 </manifest>

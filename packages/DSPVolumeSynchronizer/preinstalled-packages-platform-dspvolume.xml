@@ -16,7 +16,7 @@
 -->
 <config>
 
-    <!-- Dolby -->
+    <!-- DSP volume -->
     <install-in-user-type package="org.lineageos.dspvolume.xiaomi">
         <install-in user-type="FULL" />
         <install-in user-type="PROFILE" />
