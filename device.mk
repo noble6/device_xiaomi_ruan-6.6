@@ -455,9 +455,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/tablet_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_core_hardware.xml \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-dizipen.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-dizipen.xml
 
-# Face unlock (crDroid's camera based FaceUnlock, ruan has no OEM one)
-TARGET_FACE_UNLOCK_SUPPORTED := true
-
 # Debug builds trust the maintainer's adb key from first boot, so a broken
 # setup wizard can't lock adb out (user builds don't get it)
 ifneq ($(TARGET_BUILD_VARIANT),user)
