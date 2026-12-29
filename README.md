@@ -18,6 +18,11 @@ except the kernel is the same as there.
 ## Branches
 
 - `axion`: AxionOS (LineageOS 23.2 based)
+- `lineage-24.0`: LineageOS 24.0 (Android 17)
+- `crdroid`: crDroid 17.0 (LineageOS 24.0 based)
+
+Each branch's `manifest/ruan.xml` picks its own device tree and vendor
+branch; the kernel repos are the same for every ROM.
 
 ## Repositories
 
@@ -53,13 +58,30 @@ There is no Dolby: Resona is the sound effect, with the speaker calibration,
 the speaker limits and the volume boost read from the stock tuning
 (`configs/resona/speaker.json`).
 
-AxionOS:
+AxionOS (`axion` branch):
 
 ```
 . build/envsetup.sh
 axion ruan userdebug gms
 ax -br -j$(nproc)
 ```
+
+LineageOS (`lineage-24.0` branch):
+
+```
+. build/envsetup.sh
+breakfast ruan user
+m bacon
+```
+
+crDroid (`crdroid` branch):
+
+```
+. build/envsetup.sh
+brunch ruan user
+```
+
+Add `WITH_GMS=true` to build Google apps in on LineageOS and crDroid.
 
 ## The 6.6 kernel
 
