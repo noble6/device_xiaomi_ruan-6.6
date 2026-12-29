@@ -459,6 +459,13 @@ PRODUCT_COPY_FILES += \
 # setup wizard can't lock adb out (user builds don't get it)
 ifneq ($(TARGET_BUILD_VARIANT),user)
 PRODUCT_ADB_KEYS := $(LOCAL_PATH)/adb_keys
+# crDroid builds userdebug with ro.debuggable=0, which leaves USB adb off
+# after a data wipe, so turn it on here
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    persist.sys.usb.config=mtp,adb
+# Big enough log buffers that a whole first boot stays in them
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.logd.size=16M
 endif
 
 # Resona sound engine and app (vendor/resona, see manifest/ruan.xml), with
